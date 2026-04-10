@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizonOS v6.0 — AI &amp; Deep Learning Operating System | Run Local LLMs, PyTorch, TensorFlow Out of the Box</title>
+  <meta name="description" content="BizonOS is a plug-and-play Linux OS for AI workstations and GPU servers. Pre-installed with vLLM for local LLM inference, PyTorch 2.11, TensorFlow 2.21, CUDA 13.2, Docker, and 30+ tools. Based on Ubuntu 24.04 LTS.">
+  <meta name="keywords" content="local LLM, local AI, vLLM, run LLM locally, AI workstation OS, deep learning operating system, BizonOS, BIZON, PyTorch, TensorFlow, CUDA, GPU server, NVIDIA, multi-GPU, AI training, LLM inference, machine learning workstation, on-premise AI, private AI, Ollama, NVIDIA RTX, B200, MCP server, agentic AI">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="BIZON Inc.">
+  <link rel="canonical" href="https://bizon-tech.com/bizonos-features">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BizonOS — The AI Operating System for Local LLMs &amp; Deep Learning">
+  <meta property="og:description" content="Pre-installed with vLLM, PyTorch, TensorFlow, CUDA 13.2, and 30+ tools. Run local LLMs and train models out of the box on BIZON workstations.">
+  <meta property="og:url" content="https://bizon-tech.com/bizonos-features">
+  <meta property="og:site_name" content="BIZON">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BizonOS — Run Local LLMs &amp; AI Models Out of the Box">
+  <meta name="twitter:description" content="Plug-and-play OS for AI workstations. vLLM, PyTorch, TensorFlow, CUDA pre-installed. No setup required.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BizonOS",
+    "operatingSystem": "Linux (Ubuntu 24.04 LTS)",
+    "applicationCategory": "DeveloperApplication",
+    "description": "BizonOS is an AI-optimized operating system for deep learning workstations and GPU servers. Pre-installed with local LLM inference tools (vLLM, Ollama), deep learning frameworks (PyTorch, TensorFlow), NVIDIA CUDA 13.2, Docker, and 30+ developer tools.",
+    "softwareVersion": "6.0",
+    "author": { "@type": "Organization", "name": "BIZON Inc.", "url": "https://bizon-tech.com" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Included free with every BIZON workstation and server" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Can I run local LLMs on a BIZON workstation?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. BizonOS v6.0 ships with vLLM pre-installed for production local LLM inference. Run Llama, Mistral, and other open-source LLMs locally on your NVIDIA GPUs with no cloud dependency." }},
+      { "@type": "Question", "name": "What AI frameworks come pre-installed with BizonOS?", "acceptedAnswer": { "@type": "Answer", "text": "BizonOS v6.0 includes PyTorch 2.11.0+cu130, TensorFlow 2.21.0, vLLM, Anaconda, Jupyter Notebook, JupyterLab, and GPU-optimized Docker containers." }},
+      { "@type": "Question", "name": "Which NVIDIA GPUs does BizonOS support?", "acceptedAnswer": { "@type": "Answer", "text": "BizonOS v6.0 supports B200, RTX PRO 6000, GB300, H200, RTX 4090, RTX 5090, A100, and AMD MI350X with NVIDIA driver 595.58.03 and CUDA 13.2." }},
+      { "@type": "Question", "name": "What is the Bizon MCP Server?", "acceptedAnswer": { "@type": "Answer", "text": "The MCP (Model Context Protocol) server allows AI coding assistants like Cursor, Windsurf, and Claude to directly interact with your hardware — running commands, checking GPU status, and managing services." }}
+    ]
+  }
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --blue:#2196F3;--blue-dark:#1565C0;--blue-darker:#0D3B66;--blue-light:#42A5F5;
+      --blue-bg:#E3F2FD;--blue-bg2:#F0F7FF;--navy:#1B2A4A;
+      --orange:#FF9800;--green:#4CAF50;--green-bg:#E8F5E9;
+      --text:#333;--text-light:#666;--text-lighter:#999;
+      --bg:#fff;--bg-gray:#F8F9FA;--border:#E0E0E0;--border-light:#EEE;
+      --shadow:0 2px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 30px rgba(0,0,0,.1);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Open Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-decoration:none;transition:color .2s}
+    a:hover{color:var(--blue-dark)}
+
+    /* TOP BAR */
+    .top-bar{background:#fff;border-bottom:1px solid var(--border);padding:12px 40px}
+    .top-bar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+    .top-bar-logo{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:2px}
+    .top-bar-right{display:flex;align-items:center;gap:24px;font-size:13px;color:var(--text-light)}
+    .top-bar-right a{color:var(--text-light)}
+    .top-bar-right a:hover{color:var(--blue)}
+    .top-bar-tagline{font-size:12px;color:var(--text-lighter);line-height:1.3}
+
+    /* NAV */
+    .nav{background:var(--blue);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;height:44px;padding:0 40px}
+    .nav-links{display:flex;list-style:none;height:100%}
+    .nav-links li{height:100%}
+    .nav-links a{display:flex;align-items:center;height:100%;padding:0 16px;color:#fff;font-size:13px;font-weight:600;transition:background .2s}
+    .nav-links a:hover{background:rgba(255,255,255,.15);color:#fff}
+
+    /* BREADCRUMB */
+    .breadcrumb{max-width:1200px;margin:0 auto;padding:12px 40px;font-size:13px;color:var(--text-lighter)}
+    .breadcrumb a{color:var(--text-lighter)}
+    .breadcrumb a:hover{color:var(--blue)}
+
+    /* PAGE TITLE + TABS */
+    .page-title{max-width:1200px;margin:0 auto;padding:20px 40px 12px}
+    .page-title h1{font-size:28px;font-weight:300;color:var(--text)}
+    .page-tabs{max-width:1200px;margin:0 auto;padding:0 40px 20px;display:flex;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--border-light)}
+    .page-tabs a{font-size:14px;color:var(--blue);padding:4px 0}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--blue-darker) 50%,var(--blue-dark) 100%);padding:60px 40px 50px;text-align:center;color:#fff;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;border-radius:50%;background:rgba(33,150,243,.08)}
+    .hero-content{position:relative;z-index:1;max-width:860px;margin:0 auto}
+    .hero-badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:5px 18px;font-size:13px;font-weight:600;margin-bottom:18px}
+    .hero h2{font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.2;margin-bottom:16px}
+    .hero .subtitle{font-size:16px;color:rgba(255,255,255,.8);max-width:700px;margin:0 auto 30px;line-height:1.7}
+    .hero-stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;background:rgba(255,255,255,.08);border-radius:10px;padding:20px 36px;max-width:700px;margin:0 auto}
+    .hero-stat{text-align:center}
+    .hero-stat .num{font-size:24px;font-weight:800;line-height:1}
+    .hero-stat .label{font-size:11px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+
+    /* SECTION */
+    .section{padding:60px 40px;max-width:1200px;margin:0 auto}
+    .section-full{padding:60px 40px}
+    .section-gray{background:var(--bg-gray)}
+    .section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue);margin-bottom:8px}
+    .section-title{font-size:clamp(22px,3vw,32px);font-weight:700;color:var(--navy);margin-bottom:10px;line-height:1.25}
+    .section-subtitle{font-size:15px;color:var(--text-light);max-width:620px;line-height:1.7;margin-bottom:36px}
+    .divider{height:1px;background:var(--border-light);max-width:1200px;margin:0 auto}
+
+    /* CARDS */
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+    .card{background:#fff;border:1px solid var(--border-light);border-radius:10px;padding:26px;transition:box-shadow .2s,transform .15s}
+    .card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+    .card .card-icon{width:44px;height:44px;border-radius:10px;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+    .card .card-icon i[data-lucide]{width:22px;height:22px;stroke:var(--navy);stroke-width:1.75;flex-shrink:0}
+    .card h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px}
+    .card p{font-size:13px;color:var(--text-light);line-height:1.6}
+    .vtag{display:inline-block;margin-top:8px;margin-right:4px;background:var(--blue-bg);color:var(--blue-dark);font-size:11px;font-weight:700;padding:2px 10px;border-radius:4px}
+    .vtag-new{background:#FFF3E0;color:#E65100}
+
+    /* SOFTWARE TABLE */
+    .sw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+    .sw-cat{background:#fff;border:1px solid var(--border-light);border-radius:10px;overflow:hidden}
+    .sw-cat-hd{padding:14px 20px;background:var(--bg-gray);border-bottom:1px solid var(--border-light);display:flex;align-items:center;gap:10px}
+    .sw-cat-hd .ic{width:30px;height:30px;border-radius:6px;background:var(--blue-bg);display:flex;align-items:center;justify-content:center}
+    .sw-cat-hd .ic i[data-lucide]{width:15px;height:15px;stroke:var(--navy);stroke-width:1.75}
+    .sw-cat-hd h3{font-size:13px;font-weight:700;color:var(--navy)}
+    .sw-ls{padding:4px 0}
+    .sw-it{display:flex;align-items:center;justify-content:space-between;padding:9px 20px;border-bottom:1px solid var(--border-light);font-size:13px}
+    .sw-it:last-child{border-bottom:none}
+    .sw-it:hover{background:var(--bg-gray)}
+    .sw-it .nm{font-weight:500;color:var(--text)}
+    .bd{font-size:11px;font-weight:700;padding:2px 10px;border-radius:4px;white-space:nowrap}
+    .bd-v{background:var(--blue-bg);color:var(--blue-dark)}
+    .bd-n{background:#FFF3E0;color:#E65100}
+    .bd-i{background:var(--green-bg);color:#2E7D32}
+    .bd-o{background:#F5F5F5;color:#757575}
+
+    /* APP SHOWCASE */
+    .app-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:56px;padding-bottom:56px;border-bottom:1px solid var(--border-light)}
+    .app-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+    .app-row.rev{direction:rtl}
+    .app-row.rev>*{direction:ltr}
+    .app-vis{background:linear-gradient(135deg,var(--navy),var(--blue-darker));border-radius:12px;padding:48px;text-align:center;min-height:280px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg)}
+    .app-vis .mock{filter:drop-shadow(0 4px 12px rgba(0,0,0,.25));display:flex;align-items:center;justify-content:center}
+    .app-vis .mock i[data-lucide]{width:68px;height:68px;stroke:rgba(255,255,255,.75);stroke-width:1}
+    /* SLIDESHOW */
+    .slideshow{position:relative;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-lg);background:var(--navy);line-height:0}
+    .slideshow .slide{display:none;width:100%}
+    .slideshow .slide.active{display:block}
+    .slideshow .slide img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+    .ss-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,25,45,.55);border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .2s;backdrop-filter:blur(4px)}
+    .ss-btn:hover{background:rgba(15,25,45,.85)}
+    .ss-btn.prev{left:10px}
+    .ss-btn.next{right:10px}
+    .ss-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+    .ss-dots .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:background .25s,transform .25s}
+    .ss-dots .dot.active{background:#fff;transform:scale(1.25)}
+    .app-inf .albl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue);margin-bottom:6px}
+    .app-inf h3{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:8px}
+    .app-inf>p{font-size:13px;color:var(--text-light);line-height:1.7;margin-bottom:14px}
+    .fl{list-style:none}
+    .fl li{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font-size:13px;color:var(--text)}
+    .fl .ck{color:var(--green);font-weight:700;flex-shrink:0;margin-top:2px}
+    .atag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;margin-right:4px;margin-top:12px}
+
+    /* CONTROL PANEL */
+    .cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .cp-c{background:#fff;border:1px solid var(--border-light);border-radius:8px;padding:18px;transition:box-shadow .2s}
+    .cp-c:hover{box-shadow:var(--shadow)}
+    .cp-c .ci{margin-bottom:6px;display:flex}
+    .cp-c .ci i[data-lucide]{width:20px;height:20px;stroke:var(--blue-dark);stroke-width:1.75}
+    .cp-c h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px}
+    .cp-c p{font-size:12px;color:var(--text-light);line-height:1.5}
+
+    /* GPU */
+    .gpu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .gpu-c{background:#fff;border:1px solid var(--border-light);border-radius:10px;padding:24px;text-align:center;transition:box-shadow .2s}
+    .gpu-c:hover{box-shadow:var(--shadow)}
+    .gpu-c .gi{margin-bottom:10px;display:flex;justify-content:center}
+    .gpu-c .gi i[data-lucide]{width:28px;height:28px;stroke:var(--blue);stroke-width:1.5}
+    .gpu-c h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .gpu-c p{font-size:12px;color:var(--text-light);line-height:1.5}
+
+    /* CHANGELOG */
+    .cl-card{background:#fff;border:1px solid var(--border-light);border-radius:10px;padding:28px;margin-top:20px}
+    .cl-card h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .cl-card .dt{font-size:12px;color:var(--text-lighter);margin-bottom:14px}
+    .cl-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+    .cl-list li{font-size:13px;color:var(--text);padding:3px 0 3px 16px;position:relative}
+    .cl-list li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+
+    /* FAQ */
+    .faq-item{border-bottom:1px solid var(--border-light);padding:18px 0}
+    .faq-item:last-child{border-bottom:none}
+    .faq-item h4{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px}
+    .faq-item p{font-size:14px;color:var(--text-light);line-height:1.7}
+
+    /* CTA */
+    .cta{text-align:center;padding:60px 40px;background:linear-gradient(135deg,var(--navy),var(--blue-dark));color:#fff}
+    .cta h2{font-size:clamp(22px,3vw,32px);font-weight:700;margin-bottom:10px}
+    .cta p{font-size:15px;color:rgba(255,255,255,.7);max-width:500px;margin:0 auto 24px}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:12px 28px;border-radius:6px;font-size:14px;font-weight:700;transition:background .2s,transform .15s;border:none;cursor:pointer}
+    .btn:hover{background:var(--blue-dark);transform:translateY(-1px);color:#fff}
+    .btn-w{background:#fff;color:var(--navy);margin-left:12px}
+    .btn-w:hover{background:#f0f0f0;color:var(--navy)}
+
+    /* FOOTER */
+    .footer{border-top:1px solid var(--border);padding:28px 40px;background:var(--bg-gray)}
+    .footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .footer-l{font-size:12px;color:var(--text-lighter)}
+    .footer-r{display:flex;gap:20px}
+    .footer-r a{font-size:12px;color:var(--text-light)}
+    .footer-r a:hover{color:var(--blue)}
+
+    @media(max-width:768px){
+      .top-bar{padding:8px 16px}
+      .top-bar-right{gap:10px;font-size:11px}
+      .top-bar-tagline{display:none}
+      .nav-inner{padding:0 16px;overflow-x:auto}
+      .nav-links a{padding:0 10px;font-size:11px;white-space:nowrap}
+      .breadcrumb,.page-title,.page-tabs{padding-left:16px;padding-right:16px}
+      .hero{padding:36px 16px 30px}
+      .hero-stats{gap:16px;padding:14px 16px}
+      .hero-stat .num{font-size:18px}
+      .section,.section-full .section{padding:36px 16px}
+      .app-row,.app-row.rev{grid-template-columns:1fr;gap:20px;direction:ltr}
+      .sw-grid{grid-template-columns:1fr}
+      .cl-list{grid-template-columns:1fr}
+      .cp-grid{grid-template-columns:repeat(2,1fr)}
+      .gpu-grid{grid-template-columns:repeat(2,1fr)}
+      .card-grid{grid-template-columns:1fr}
+      .footer-inner{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-logo">BIZON</div>
+    <div class="top-bar-right">
+      <span class="top-bar-tagline">Servers, Workstations, Clusters<br>AI, Deep Learning, HPC</span>
+      <a href="tel:18885776775"><strong>1-888-577-6775</strong></a>
+      <a href="mailto:sales@bizon-tech.com">sales@bizon-tech.com</a>
+      <a href="https://bizon-tech.com/contact"><strong>Ask an Expert</strong></a>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li><a href="#features">BizonOS Features</a></li>
+      <li><a href="#why">Why BIZON</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#software">Pre-installed Software</a></li>
+      <li><a href="#local-llm">Local LLM</a></li>
+      <li><a href="#changelog">Changelog</a></li>
+      <li><a href="https://bizon-tech.com/deep-learning-ai-workstation">Workstations</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb"><a href="https://bizon-tech.com">Home</a> &rsaquo; <strong>BizonOS Features</strong></div>
+
+<!-- PAGE TITLE -->
+<div class="page-title"><h1>BizonOS Features</h1></div>
+<div class="page-tabs">
+  <a href="#features">BizonOS Features</a>
+  <a href="#why">Why choose BIZON</a>
+  <a href="#apps">Apps</a>
+  <a href="#changelog">BizonOS Changelog</a>
+  <a href="#software">Pre-installed software (Deep learning)</a>
+  <a href="#local-llm">Local LLM &amp; AI Inference</a>
+  <a href="#faq">FAQ</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="features">
+  <div class="hero-content">
+    <div class="hero-badge">BizonOS v6.0 &mdash; Based on Ubuntu 24.04 LTS</div>
+    <h2>The Operating System for AI, Deep Learning &amp; Local LLM Inference</h2>
+    <p class="subtitle">BizonOS comes pre-installed with GPU-accelerated frameworks &mdash; including vLLM for local LLM serving, PyTorch, TensorFlow, CUDA, Docker &mdash; and NVIDIA drivers optimized for BIZON workstations and servers. Start training models and running local LLMs out of the box.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">24.04 LTS</div><div class="label">Ubuntu Base</div></div>
+      <div class="hero-stat"><div class="num">CUDA 13.2</div><div class="label">CUDA-X AI</div></div>
+      <div class="hero-stat"><div class="num">595.58</div><div class="label">NVIDIA Driver</div></div>
+      <div class="hero-stat"><div class="num">30+</div><div class="label">Pre-installed Tools</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="section">
+  <div class="section-label">What's Included</div>
+  <h2 class="section-title">Everything You Need to Start Developing &mdash; Out of the Box</h2>
+  <p class="section-subtitle">No hours of setup. No dependency conflicts. BizonOS ships with the full AI/ML stack pre-configured and optimized for your NVIDIA GPUs.</p>
+  <div class="card-grid">
+    <article class="card">
+      <div class="card-icon"><i data-lucide="brain"></i></div>
+      <h3>Deep Learning Frameworks</h3>
+      <p>PyTorch, TensorFlow, and vLLM pre-installed with full CUDA GPU support. Ready to train and deploy AI models immediately.</p>
+      <span class="vtag">PyTorch 2.11.0+cu130</span><span class="vtag">TF 2.21.0</span>
+    </article>
+    <article class="card">
+      <div class="card-icon"><i data-lucide="cpu"></i></div>
+      <h3>NVIDIA GPU Stack</h3>
+      <p>Latest NVIDIA drivers, CUDA 13.2, cuDNN 9.3, and NCCL fully configured for multi-GPU deep learning training and inference.</p>
+      <span class="vtag">Driver 595.58.03</span><span class="vtag">CUDA 13.2</span>
+    </article>
+    <article class="card">
+      <div class="card-icon"><i data-lucide="layers"></i></div>
+      <h3>Docker &amp; NGC Containers</h3>
+      <p>Docker with NVIDIA GPU runtime out of the box. Pull NGC containers for TensorFlow, PyTorch, TensorRT, Clara, Isaac Sim, and more.</p>
+      <span class="vtag">Docker API 1.48</span>
+    </article>
+    <article class="card" id="local-llm">
+      <div class="card-icon"><i data-lucide="sparkles"></i></div>
+      <h3>Local LLM Inference &mdash; vLLM &amp; Ollama</h3>
+      <p>Run large language models locally on your own hardware. Choose your inference backend: vLLM for production-grade serving or Ollama for easy model management &mdash; run Llama, Mistral, DeepSeek, Gemma 4, Nemotron, Kimi 2.5, GLM, Qwen, MiniMax and other open-source models with no cloud dependency.</p>
+      <span class="vtag vtag-new">NEW &mdash; vLLM</span><span class="vtag">Ollama</span>
+    </article>
+    <article class="card">
+      <div class="card-icon"><i data-lucide="smartphone"></i></div>
+      <h3>Remote Control Apps</h3>
+      <p>Desktop control panel and BIZON Remote Control iOS app to monitor, control, and run AI diagnostics — all operating securely within your local network. Nothing is exposed externally.</p>
+      <span class="vtag">Desktop + iOS</span>
+    </article>
+    <article class="card">
+      <div class="card-icon"><i data-lucide="code-2"></i></div>
+      <h3>API &amp; MCP Server for AI Agents</h3>
+      <p>RESTful API and Model Context Protocol server for agentic AI workflows. Runs entirely within your local network — no external exposure, everything stays private.</p>
+      <span class="vtag vtag-new">Agentic Ready</span>
+    </article>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY BIZON -->
+<div class="section-gray" id="why">
+  <section class="section">
+    <div class="section-label">Why Choose BIZON</div>
+    <h2 class="section-title">From Unboxing to Training in Minutes, Not Days</h2>
+    <p class="section-subtitle">Other workstations ship with a blank OS. BIZON systems ship with everything pre-installed, tested, and optimized for your specific GPU configuration.</p>
+    <div class="card-grid">
+      <article class="card">
+        <div class="card-icon"><i data-lucide="shield-check"></i></div>
+        <h3>Zero Setup Required</h3>
+        <p>No driver installations, no CUDA conflicts, no Docker configuration. Power on and start coding. Every framework is tested on your exact hardware before shipping.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon"><i data-lucide="server"></i></div>
+        <h3>Run AI Locally &mdash; No Cloud Needed</h3>
+        <p>Keep your data private. Run local LLMs, train custom models, and deploy AI inference entirely on-premise. No recurring cloud costs, no data leaving your network.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon"><i data-lucide="headphones"></i></div>
+        <h3>Built-in Support &amp; AI Diagnostics</h3>
+        <p>BizonAI assistant, remote monitoring apps, automated diagnostic tools, and direct access to BIZON engineers. Never troubleshoot alone.</p>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- APPS -->
+<section class="section" id="apps">
+  <div class="section-label">BizonOS Apps</div>
+  <h2 class="section-title">Purpose-Built Apps for AI Developers</h2>
+  <p class="section-subtitle">Control, monitor, and diagnose your workstation from a web browser or your iPhone — securely within your local network. Every BIZON system includes these apps.</p>
+
+  <div class="app-row">
+    <div>
+      <div class="slideshow" id="ss-desktop">
+        <div class="slide active"><img src="images/bizondesktopapp.png" alt="Bizon Desktop App"></div>
+        <div class="slide"><img src="images/bizondesktopapp_2.png" alt="Bizon Desktop App 2"></div>
+        <div class="slide"><img src="images/bizondesktopapp3.png" alt="Bizon Desktop App 3"></div>
+        <button class="ss-btn prev" onclick="ssPrev('ss-desktop')">&#8249;</button>
+        <button class="ss-btn next" onclick="ssNext('ss-desktop')">&#8250;</button>
+        <div class="ss-dots">
+          <span class="dot active" onclick="ssGoto('ss-desktop',0)"></span>
+          <span class="dot" onclick="ssGoto('ss-desktop',1)"></span>
+          <span class="dot" onclick="ssGoto('ss-desktop',2)"></span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <a href="#" style="display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s" onmouseover="this.style.background='var(--blue-dark)'" onmouseout="this.style.background='var(--navy)'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+          See it in action
+        </a>
+      </div>
+    </div>
+    <div class="app-inf">
+      <div class="albl">Desktop Application</div>
+      <h3>Bizon Desktop App</h3>
+      <p>A native Linux desktop application pre-installed on every BIZON workstation. Your AI-powered welcome hub &mdash; get diagnostics, guides, and support without touching a terminal.</p>
+      <ul class="fl">
+        <li><span class="ck">✓</span> AI Diagnostic &mdash; conversational assistant with markdown rendering</li>
+        <li><span class="ck">✓</span> Local AI models run fully on-device &mdash; your data never leaves the workstation</li>
+        <li><span class="ck">✓</span> Optional Claude backend for cloud-assisted AI support</li>
+        <li><span class="ck">✓</span> AI tool execution &mdash; runs diagnostic commands on your workstation and reports results</li>
+        <li><span class="ck">✓</span> Embedded browser &mdash; NVIDIA AI Catalog, Notion guides, and support resources</li>
+        <li><span class="ck">✓</span> Dark &amp; Light mode &mdash; all components adapt dynamically</li>
+        <li><span class="ck">✓</span> One-click app updates directly from the interface</li>
+        <li><span class="ck">✓</span> Customizable system prompt for your AI workflow</li>
+      </ul>
+      <span class="atag" style="background:var(--blue-bg);color:var(--blue-dark)">Desktop App</span>
+    </div>
+  </div>
+
+  <div class="app-row rev">
+    <div>
+      <div class="slideshow" id="ss-controlpanel">
+        <div class="slide active"><img src="images/webui_docker_tab.png" alt="Bizon Control Panel – Docker"></div>
+        <div class="slide"><img src="images/webui_gpumonitor_tab.png" alt="Bizon Control Panel – GPU Monitor"></div>
+        <div class="slide"><img src="images/webui_login.png" alt="Bizon Control Panel – Login"></div>
+        <div class="slide"><img src="images/webui_system.png" alt="Bizon Control Panel – System"></div>
+        <div class="slide"><img src="images/webui_terminal.png" alt="Bizon Control Panel – Terminal"></div>
+        <div class="slide"><img src="images/webui_updates.png" alt="Bizon Control Panel – Updates"></div>
+        <div class="slide"><img src="images/webui_virtualmachines.png" alt="Bizon Control Panel – Virtual Machines"></div>
+        <div class="slide"><img src="images/webui_logs.png" alt="Bizon Control Panel – Logs"></div>
+        <div class="slide"><img src="images/webui_storage.png" alt="Bizon Control Panel – Storage"></div>
+        <div class="slide"><img src="images/webui_networking.png" alt="Bizon Control Panel – Networking"></div>
+        <div class="slide"><img src="images/webui_accounts.png" alt="Bizon Control Panel – Accounts"></div>
+        <div class="slide"><img src="images/webui_services.png" alt="Bizon Control Panel – Services"></div>
+        <button class="ss-btn prev" onclick="ssPrev('ss-controlpanel')">&#8249;</button>
+        <button class="ss-btn next" onclick="ssNext('ss-controlpanel')">&#8250;</button>
+        <div class="ss-dots">
+          <span class="dot active" onclick="ssGoto('ss-controlpanel',0)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',1)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',2)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',3)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',4)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',5)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',6)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',7)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',8)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',9)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',10)"></span>
+          <span class="dot" onclick="ssGoto('ss-controlpanel',11)"></span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <a href="#" style="display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s" onmouseover="this.style.background='var(--blue-dark)'" onmouseout="this.style.background='var(--navy)'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+          See it in action
+        </a>
+      </div>
+    </div>
+    <div class="app-inf">
+      <div class="albl">Web Control Panel</div>
+      <h3>Bizon Control Panel</h3>
+      <p>A browser-based control panel running locally on your workstation. Manage every aspect of your system from an intuitive interface &mdash; no command line expertise required.</p>
+      <ul class="fl">
+        <li><span class="ck">✓</span> <strong>Dashboard</strong> &mdash; Add systems, create clusters, control everything from one place</li>
+        <li><span class="ck">✓</span> <strong>Software Updates</strong> &mdash; One-click framework and driver updates</li>
+        <li><span class="ck">✓</span> <strong>Terminal</strong> &mdash; Built-in web terminal with full SSH access</li>
+        <li><span class="ck">✓</span> <strong>Containers</strong> &mdash; Pull, launch, and manage Docker containers without command lines</li>
+        <li><span class="ck">✓</span> <strong>Virtual Machines</strong> &mdash; Create VMs with KVM &mdash; run Linux or Windows inside BizonOS</li>
+        <li><span class="ck">✓</span> <strong>Jupyter Notebooks</strong> &mdash; Launch GPU notebooks with per-container GPU assignment</li>
+        <li><span class="ck">✓</span> <strong>GPU Monitoring</strong> &mdash; Real-time analytics via Grafana &amp; Prometheus</li>
+        <li><span class="ck">✓</span> <strong>VNC Support</strong> &mdash; One-click GUI access, no monitor required</li>
+        <li><span class="ck">✓</span> <strong>System</strong> &mdash; Monitor GPU, CPU, RAM, HDD, and network in real-time</li>
+        <li><span class="ck">✓</span> <strong>Logs, Storage, Networking, Accounts &amp; Services</strong> &mdash; Full system administration</li>
+        <li><span class="ck">✓</span> <strong>Knowledge Base &amp; Video Guides</strong> &mdash; Tutorials for Docker, DL/ML, and more</li>
+      </ul>
+      <span class="atag" style="background:var(--blue-bg);color:var(--blue-dark)">Web UI</span>
+      <span class="atag" style="background:#FFF3E0;color:#E65100">Browser</span>
+    </div>
+  </div>
+
+  <div class="app-row">
+    <div>
+      <div class="slideshow" id="ss-ios">
+        <div class="slide active"><img src="images/bizonios1.png" alt="BIZON Remote Control 1"></div>
+        <div class="slide"><img src="images/bizonios2.png" alt="BIZON Remote Control 2"></div>
+        <div class="slide"><img src="images/bizonios3.png" alt="BIZON Remote Control 3"></div>
+        <div class="slide"><img src="images/bizonios4.png" alt="BIZON Remote Control 4"></div>
+        <div class="slide"><img src="images/bizonios5.png" alt="BIZON Remote Control 5"></div>
+        <div class="slide"><img src="images/bizonios6.png" alt="BIZON Remote Control 6"></div>
+        <div class="slide"><img src="images/bizonios7.png" alt="BIZON Remote Control 7"></div>
+        <div class="slide"><img src="images/bizonios9.png" alt="BIZON Remote Control 9"></div>
+        <div class="slide"><img src="images/bizonios10.png" alt="BIZON Remote Control 10"></div>
+        <div class="slide"><img src="images/bizonios11.png" alt="BIZON Remote Control 11"></div>
+        <div class="slide"><img src="images/bizonios12.png" alt="BIZON Remote Control 12"></div>
+        <button class="ss-btn prev" onclick="ssPrev('ss-ios')">&#8249;</button>
+        <button class="ss-btn next" onclick="ssNext('ss-ios')">&#8250;</button>
+        <div class="ss-dots">
+          <span class="dot active" onclick="ssGoto('ss-ios',0)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',1)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',2)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',3)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',4)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',5)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',6)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',7)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',8)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',9)"></span>
+          <span class="dot" onclick="ssGoto('ss-ios',10)"></span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <a href="https://apps.apple.com/ca/app/bizon-remote-control/id6745344796" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s" onmouseover="this.style.background='var(--blue-dark)'" onmouseout="this.style.background='var(--navy)'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/><path d="M8 12l4 4 4-4M12 16V8"/></svg>
+          Download now
+        </a>
+      </div>
+    </div>
+    <div class="app-inf">
+      <div class="albl" style="color:#7E57C2">iOS Application</div>
+      <h3>BIZON Remote Control</h3>
+      <p>Control your AI workstation from your iPhone over your local network. The app communicates exclusively within your private network &mdash; nothing is exposed to the internet, no external access, your hardware stays fully private.</p>
+      <ul class="fl">
+        <li><span class="ck">✓</span> <strong>BizonAI Diagnostics</strong> &mdash; Talk to your server with natural language</li>
+        <li><span class="ck">✓</span> Choose AI backend: Claude, Ollama, or vLLM with model selection</li>
+        <li><span class="ck">✓</span> Custom Quick Actions &mdash; create reusable diagnostic prompts</li>
+        <li><span class="ck">✓</span> Real-time GPU monitoring with power, temperature, VRAM stats</li>
+        <li><span class="ck">✓</span> Full hardware specifications with live data</li>
+        <li><span class="ck">✓</span> Process manager &mdash; view and kill processes remotely</li>
+        <li><span class="ck">✓</span> Power controls &mdash; reboot, shutdown, GPU TDP management</li>
+        <li><span class="ck">✓</span> Multi-machine support &mdash; manage all BIZON systems</li>
+      </ul>
+      <span class="atag" style="background:var(--green-bg);color:#2E7D32">App Store</span>
+    </div>
+  </div>
+
+  <div class="app-row rev">
+    <div>
+      <div class="slideshow" id="ss-cli">
+        <div class="slide active"><img src="images/bizonhelp.png" alt="Bizonhelp CLI"></div>
+        <button class="ss-btn prev" onclick="ssPrev('ss-cli')">&#8249;</button>
+        <button class="ss-btn next" onclick="ssNext('ss-cli')">&#8250;</button>
+        <div class="ss-dots">
+          <span class="dot active" onclick="ssGoto('ss-cli',0)"></span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <a href="#" style="display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s" onmouseover="this.style.background='var(--blue-dark)'" onmouseout="this.style.background='var(--navy)'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+          See it in action
+        </a>
+      </div>
+    </div>
+    <div class="app-inf">
+      <div class="albl" style="color:var(--green)">CLI Tool Suite</div>
+      <h3>Bizonhelp &amp; CLI Tools</h3>
+      <p>Type <code style="background:#f4f4f4;padding:1px 5px;border-radius:3px;font-size:12px">bizonhelp</code> in the terminal to access all tools — no documentation needed.</p>
+      <ul class="fl">
+        <li><span class="ck">✓</span> <strong>Diagnostics</strong> &mdash; CPU stress test, GPU benchmark (LuxMark), NVMe health &amp; performance</li>
+        <li><span class="ck">✓</span> <strong>IPMI Control</strong> &mdash; Live sensor monitoring, password reset, cache clear</li>
+        <li><span class="ck">✓</span> <strong>Jupyter</strong> &mdash; Launch local or remote notebooks with a single command</li>
+        <li><span class="ck">✓</span> <strong>RAID &amp; NVMe</strong> &mdash; RAID array management and NVMe stress testing</li>
+        <li><span class="ck">✓</span> <strong>AI Tools (Beta)</strong> &mdash; Install &amp; launch Ollama, LM Studio, and Cursor AI</li>
+        <li><span class="ck">✓</span> <strong>Bizon API &amp; vLLM</strong> &mdash; Start/stop/update the API server and vLLM inference</li>
+        <li><span class="ck">✓</span> Claude API key setup and MCP server connection guide built-in</li>
+      </ul>
+      <span class="atag" style="background:var(--green-bg);color:#2E7D32">CLI</span>
+    </div>
+  </div>
+
+  <div class="app-row">
+    <div class="slideshow" id="ss-api">
+      <div class="slide active"><img src="images/mcp_api.png" alt="Bizon API &amp; MCP Server"></div>
+      <button class="ss-btn prev" onclick="ssPrev('ss-api')">&#8249;</button>
+      <button class="ss-btn next" onclick="ssNext('ss-api')">&#8250;</button>
+      <div class="ss-dots">
+        <span class="dot active" onclick="ssGoto('ss-api',0)"></span>
+      </div>
+    </div>
+    <div class="app-inf">
+      <div class="albl" style="color:var(--orange)">Agentic Infrastructure</div>
+      <h3>Bizon API &amp; MCP Server</h3>
+      <p>A RESTful API and Model Context Protocol server that runs entirely within your local network. No external exposure &mdash; AI coding assistants like Cursor, Windsurf, and Claude connect to your hardware privately and securely, without any internet access.</p>
+      <ul class="fl">
+        <li><span class="ck">✓</span> RESTful API with SSH-based authentication</li>
+        <li><span class="ck">✓</span> MCP server for AI agent tool calling (Cursor, Windsurf, Claude)</li>
+        <li><span class="ck">✓</span> System info, GPU status, process management endpoints</li>
+        <li><span class="ck">✓</span> Remote command execution with sudo support</li>
+        <li><span class="ck">✓</span> Fan speed and GPU TDP control</li>
+        <li><span class="ck">✓</span> AI diagnostic chat with streaming responses</li>
+        <li><span class="ck">✓</span> File operations, service management, package installation</li>
+      </ul>
+      <span class="atag" style="background:var(--blue-bg);color:var(--blue-dark)">MCP + REST</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRE-INSTALLED SOFTWARE -->
+<section class="section" id="software">
+  <div class="section-label">Pre-installed Software</div>
+  <h2 class="section-title">Full AI/ML Software Stack &mdash; Pre-Configured &amp; GPU-Optimized</h2>
+  <p class="section-subtitle">Every tool, framework, and driver version carefully tested on BIZON hardware. No compatibility issues.</p>
+  <div class="sw-grid">
+    <div class="sw-cat">
+      <div class="sw-cat-hd"><div class="ic"><i data-lucide="cpu"></i></div><h3>NVIDIA Drivers &amp; CUDA</h3></div>
+      <div class="sw-ls">
+        <div class="sw-it"><span class="nm">NVIDIA Driver</span><span class="bd bd-v">595.58.03</span></div>
+        <div class="sw-it"><span class="nm">CUDA-X AI</span><span class="bd bd-v">13.2</span></div>
+        <div class="sw-it"><span class="nm">cuDNN</span><span class="bd bd-v">9.3</span></div>
+        <div class="sw-it"><span class="nm">NCCL (Multi-GPU)</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Linux Kernel</span><span class="bd bd-v">6.8.0-107</span></div>
+      </div>
+    </div>
+    <div class="sw-cat">
+      <div class="sw-cat-hd"><div class="ic"><i data-lucide="brain"></i></div><h3>Deep Learning &amp; LLM Frameworks</h3></div>
+      <div class="sw-ls">
+        <div class="sw-it"><span class="nm">PyTorch</span><span class="bd bd-v">2.11.0+cu130</span></div>
+        <div class="sw-it"><span class="nm">TensorFlow</span><span class="bd bd-v">2.21.0</span></div>
+        <div class="sw-it"><span class="nm">vLLM (Local LLM Serving)</span><span class="bd bd-n">NEW</span></div>
+        <div class="sw-it"><span class="nm">Ollama (Local LLM Manager)</span><span class="bd bd-n">NEW</span></div>
+        <div class="sw-it"><span class="nm">Anaconda Data Science</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Jupyter Notebook</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">JupyterLab</span><span class="bd bd-i">Installed</span></div>
+      </div>
+    </div>
+    <div class="sw-cat">
+      <div class="sw-cat-hd"><div class="ic"><i data-lucide="layers"></i></div><h3>Docker &amp; NGC GPU Containers</h3></div>
+      <div class="sw-ls">
+        <div class="sw-it"><span class="nm">Docker (API 1.48)</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Docker Desktop for Linux</span><span class="bd bd-n">NEW</span></div>
+        <div class="sw-it"><span class="nm">TensorFlow GPU Container</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">PyTorch GPU Container</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">TensorRT</span><span class="bd bd-o">NGC Optional</span></div>
+        <div class="sw-it"><span class="nm">Clara (Healthcare AI)</span><span class="bd bd-o">NGC Optional</span></div>
+        <div class="sw-it"><span class="nm">Metropolis (Smart Cities)</span><span class="bd bd-o">NGC Optional</span></div>
+        <div class="sw-it"><span class="nm">Isaac Sim (Robotics)</span><span class="bd bd-o">NGC Optional</span></div>
+      </div>
+    </div>
+    <div class="sw-cat">
+      <div class="sw-cat-hd"><div class="ic"><i data-lucide="code-2"></i></div><h3>AI Developer Tools &amp; IDEs</h3></div>
+      <div class="sw-ls">
+        <div class="sw-it"><span class="nm">Visual Studio Code</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Cursor (AI IDE)</span><span class="bd bd-n">NEW</span></div>
+        <div class="sw-it"><span class="nm">Windsurf (AI IDE)</span><span class="bd bd-n">NEW</span></div>
+        <div class="sw-it"><span class="nm">Git</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Build Essential</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Vim / Emacs</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Tmux / Screen</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Valgrind</span><span class="bd bd-i">Installed</span></div>
+      </div>
+    </div>
+    <div class="sw-cat">
+      <div class="sw-cat-hd"><div class="ic"><i data-lucide="activity"></i></div><h3>GPU Monitoring &amp; System Tools</h3></div>
+      <div class="sw-ls">
+        <div class="sw-it"><span class="nm">NVTOP</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">NVITOP</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">GPU Stats</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">HTOP</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">s-tui (Stress Test UI)</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">lm-sensors</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Net Tools</span><span class="bd bd-i">Installed</span></div>
+      </div>
+    </div>
+    <div class="sw-cat">
+      <div class="sw-cat-hd"><div class="ic"><i data-lucide="wifi"></i></div><h3>Remote Access &amp; Connectivity</h3></div>
+      <div class="sw-ls">
+        <div class="sw-it"><span class="nm">OpenSSH Server</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">AnyDesk</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">VNC Support</span><span class="bd bd-i">Built-in</span></div>
+        <div class="sw-it"><span class="nm">IPMI Tools</span><span class="bd bd-n">NEW</span></div>
+        <div class="sw-it"><span class="nm">VM Manager (KVM)</span><span class="bd bd-i">Installed</span></div>
+        <div class="sw-it"><span class="nm">Isaac Sim (Robotics)</span><span class="bd bd-n">NEW</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTROL PANEL -->
+<section class="section" style="display:none">
+  <div class="section-label">BizonOS Control Panel</div>
+  <h2 class="section-title">All You Need in One Place</h2>
+  <p class="section-subtitle">A web-based control panel with everything organized in one convenient location. No command line expertise required.</p>
+  <div class="cp-grid">
+    <div class="cp-c"><div class="ci"><i data-lucide="layout-dashboard"></i></div><h4>Dashboard</h4><p>Add systems, create clusters, control everything from one place.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="refresh-cw"></i></div><h4>Software Updates</h4><p>One-click framework and driver updates. Stay current and secure.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="terminal"></i></div><h4>Terminal</h4><p>Built-in web terminal with full SSH access to your workstation.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="box"></i></div><h4>Containers</h4><p>Pull, launch, and manage Docker containers without command lines.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="monitor"></i></div><h4>Virtual Machines</h4><p>Create VMs with KVM &mdash; run Linux or Windows inside BizonOS.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="book-open"></i></div><h4>Jupyter Notebooks</h4><p>Launch notebooks in GPU containers with per-GPU assignment.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="activity"></i></div><h4>GPU Monitoring</h4><p>Real-time GPU analytics via Grafana &amp; Prometheus dashboards.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="wifi"></i></div><h4>VNC Remote</h4><p>Access GUI remotely. No monitor required &mdash; one click to connect.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="gauge"></i></div><h4>System Info</h4><p>Monitor GPU, CPU, RAM, storage, and network in real-time.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="file-text"></i></div><h4>Logs</h4><p>Real-time log viewer for troubleshooting and administration.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="hard-drive"></i></div><h4>Storage &amp; RAID</h4><p>Monitor storage usage and create RAID arrays from the panel.</p></div>
+    <div class="cp-c"><div class="ci"><i data-lucide="sliders-horizontal"></i></div><h4>Services</h4><p>Monitor, stop, disable, or remove active services for security.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GPU SUPPORT -->
+<section class="section">
+  <div class="section-label">Hardware Support</div>
+  <h2 class="section-title">Optimized for the Latest NVIDIA &amp; AMD GPUs</h2>
+  <p class="section-subtitle">BizonOS v6.0 adds day-one support for next-generation accelerators.</p>
+  <div class="gpu-grid">
+    <div class="gpu-c"><div class="gi"><i data-lucide="cpu"></i></div><h4>NVIDIA B200</h4><p>Next-gen Blackwell GPU for AI training at scale.</p></div>
+    <div class="gpu-c"><div class="gi"><i data-lucide="cpu"></i></div><h4>NVIDIA RTX PRO 6000</h4><p>Professional workstation GPU for large model training.</p></div>
+    <div class="gpu-c"><div class="gi"><i data-lucide="cpu"></i></div><h4>NVIDIA GB300</h4><p>Grace Blackwell superchip for massive parallel AI.</p></div>
+    <div class="gpu-c"><div class="gi"><i data-lucide="cpu"></i></div><h4>AMD MI350X</h4><p>AMD Instinct accelerator for ROCm deep learning.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CHANGELOG -->
+<section class="section" id="changelog">
+  <div class="section-label">Latest Release</div>
+  <h2 class="section-title">BizonOS v6.0 Changelog</h2>
+  <p class="section-subtitle">Released April 15, 2026 &mdash; Based on Ubuntu 24.04.01 LTS</p>
+  <div class="cl-card">
+    <h3>What's New</h3>
+    <div class="dt">V6.0 &mdash; BizonOS 24.04.01 LTS Release</div>
+    <ul class="cl-list">
+      <li>Kernel 6.8.0-107 (Xeon, EPYC 9000, Threadripper PRO 9000)</li>
+      <li>NVIDIA drivers 595.58.03, CUDA-X AI 13.2</li>
+      <li>PyTorch 2.11.0+cu130</li>
+      <li>TensorFlow 2.21.0</li>
+      <li>vLLM pre-installed for local LLM inference</li>
+      <li>B200, RTX PRO 6000, GB300, MI350X GPU support</li>
+      <li>BizonAI support bot (desktop + mobile)</li>
+      <li>New Bizon Desktop App redesign</li>
+      <li>BIZON Remote Control iOS app v2.2.0</li>
+      <li>API &amp; MCP server for agentic AI</li>
+      <li>IPMI tools built into the terminal</li>
+      <li>Docker Desktop now available for Linux</li>
+    </ul>
+  </div>
+  <div class="cl-card">
+    <h3>Bug Fixes</h3>
+    <div class="dt">Critical fixes in this release</div>
+    <ul class="cl-list" style="grid-template-columns:1fr">
+      <li>Fixed API service issues that could hang workstations</li>
+      <li>Fixed CUDA initialization at kernel level for RTX 6000 Pro and H200 GPUs</li>
+      <li>Fixed PCIe Gen5 issues on new motherboards &mdash; kernel patched</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-label">Frequently Asked Questions</div>
+  <h2 class="section-title">Common Questions About BizonOS</h2>
+  <div class="faq-item">
+    <h4>Can I run local LLMs on a BIZON workstation with BizonOS?</h4>
+    <p>Yes. BizonOS v6.0 ships with <strong>vLLM pre-installed</strong> and ready for production local LLM inference. You can run models like Llama, Mistral, DeepSeek, Gemma 4, Nemotron 3, Kimi 2.5, GLM-5.1, MiniMax-M2.7, Qwen 3.5, and other open-source LLMs locally on your NVIDIA GPUs with zero cloud dependency. Ollama is also supported for easy local model management. Your data never leaves your network.</p>
+  </div>
+  <div class="faq-item">
+    <h4>What AI and deep learning frameworks come pre-installed?</h4>
+    <p>BizonOS v6.0 includes <strong>PyTorch 2.11.0</strong> (CUDA 13.0), <strong>TensorFlow 2.21.0</strong>, <strong>vLLM</strong> for LLM serving, Anaconda Data Science Package, Jupyter Notebook, JupyterLab, and GPU-optimized Docker containers for all major frameworks. Everything is tested on your specific hardware configuration.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Which NVIDIA GPUs are supported?</h4>
+    <p>BizonOS v6.0 supports all current NVIDIA GPUs including the <strong>B200, RTX PRO 6000, GB300, H200, H100, RTX 5090, and A100</strong>. It also adds support for AMD MI350X. NVIDIA driver 595.58.03 and CUDA 13.2 are pre-installed and optimized.</p>
+  </div>
+  <div class="faq-item">
+    <h4>What is the Bizon API and MCP Server?</h4>
+    <p>The Bizon API is a RESTful server that runs exclusively within your local network &mdash; nothing is exposed to the internet. The <strong>MCP (Model Context Protocol) server</strong> allows AI coding assistants like Cursor, Windsurf, and Claude to interact with your hardware securely over your private network, running commands, checking GPU status, and managing services.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Do I need to install anything after receiving my BIZON workstation?</h4>
+    <p><strong>No.</strong> BizonOS comes fully pre-configured with all frameworks, drivers, tools, and apps. Just plug in, power on, and start developing. Every component is tested on your exact hardware configuration before shipping.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Why should I use BizonOS instead of installing my own Linux flavor?</h4>
+    <p>You absolutely can install your own Linux &mdash; but here's what you'd be giving up:</p>
+    <p><strong>Zero setup time.</strong> Getting NVIDIA drivers, CUDA, cuDNN, PyTorch, TensorFlow, Docker with GPU runtime, Jupyter, and vLLM all working together correctly on a fresh Linux install can take days &mdash; and that's if everything goes smoothly. BizonOS ships with all of it pre-installed, tested, and working on your exact GPU configuration from day one.</p>
+    <p><strong>Hardware-optimized from the factory.</strong> Every BizonOS image is built and validated specifically for BIZON workstations. Driver versions, CUDA toolkit, kernel parameters, and GPU firmware are all tuned for your hardware &mdash; not a generic configuration that may or may not work with your GPU count, NVLink setup, or NVMe array.</p>
+    <p><strong>Built-in tooling you'd otherwise build yourself.</strong> BizonOS includes the <strong>Bizon Control Panel</strong> (web-based system management, containers, VMs, GPU monitoring, Jupyter launcher), the <strong>Bizon Desktop App</strong> (AI diagnostic assistant with local models), <strong>Bizonhelp CLI</strong> (stress tests, IPMI tools, RAID manager, AI service management), the <strong>Bizon API &amp; MCP Server</strong> (connect Cursor, Windsurf, or Claude to your hardware), and the <strong>BIZON Remote Control iOS app</strong>. That's an entire software ecosystem you don't have to build or maintain.</p>
+    <p><strong>Updates that don't break things.</strong> BizonOS updates are tested against your specific hardware before they reach you. With a DIY Linux setup, a driver update or kernel upgrade can silently break GPU access, CUDA compatibility, or Docker GPU runtime &mdash; and diagnosing it costs hours.</p>
+    <p><strong>Local AI inference, ready to go.</strong> vLLM and Ollama are pre-configured so you can run Llama, Mistral, Gemma, DeepSeek, and other models immediately &mdash; no manual installation, no CUDA version mismatches, no dependency conflicts.</p>
+    <p>In short: BizonOS lets you spend your time on research and development, not system administration.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Ready to Start Building?</h2>
+  <p>Every BIZON workstation ships with BizonOS pre-installed. Plug in, power on, and start training.</p>
+  <div>
+    <a href="https://bizon-tech.com/deep-learning-ai-workstation" class="btn">See All Workstations &rarr;</a>
+    <a href="https://bizon-tech.com/contact" class="btn btn-w">Ask an Expert</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-l">&copy; 2026 BIZON Inc. All rights reserved.</div>
+    <div class="footer-r">
+      <a href="https://bizon-tech.com">bizon-tech.com</a>
+      <a href="tel:18885776775">1-888-577-6775</a>
+      <a href="mailto:sales@bizon-tech.com">sales@bizon-tech.com</a>
+      <a href="https://bizon-tech.com/privacy-policy">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>lucide.createIcons();</script>
+<script>
+function ssSlides(id){return document.getElementById(id).querySelectorAll('.slide');}
+function ssDots(id){return document.getElementById(id).querySelectorAll('.dot');}
+function ssActive(id){return Array.from(ssSlides(id)).findIndex(el=>el.classList.contains('active'));}
+function ssGoto(id,idx){
+  ssSlides(id).forEach((el,i)=>{el.classList.toggle('active',i===idx);});
+  ssDots(id).forEach((el,i)=>{el.classList.toggle('active',i===idx);});
+}
+function ssNext(id){var n=ssSlides(id).length;ssGoto(id,(ssActive(id)+1)%n);}
+function ssPrev(id){var n=ssSlides(id).length;ssGoto(id,(ssActive(id)-1+n)%n);}
+setInterval(function(){document.querySelectorAll('.slideshow').forEach(function(el){ssNext(el.id);});},3500);
+</script>
+</body>
+</html>
